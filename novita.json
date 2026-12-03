@@ -1,5 +1,21 @@
 [
   {
+    "data": "2026-12-01",
+    "tema": "Norme",
+    "titolo": "ZES unica: intesa triennale tra Dipartimento per il Sud e Agenzia delle Entrate",
+    "sintesi": "Il Dipartimento per il Sud della Presidenza del Consiglio e l'Agenzia delle Entrate hanno sottoscritto un accordo triennale per lo scambio di informazioni e il monitoraggio del credito d'imposta per gli investimenti nella ZES unica. L'Agenzia fornirà i dati sui crediti richiesti e utilizzati dai titolari di autorizzazione unica, mentre il Dipartimento metterà a disposizione l'elenco aggiornato delle autorizzazioni uniche rilasciate.",
+    "fonte": "Agenzia delle Entrate",
+    "url": "https://www.agenziaentrate.gov.it/portale/-/zes-unica-intesa-tra-dipartimento-per-il-sud-e-agenzia-delle-entrate.-scambio-di-informazioni-e-monitoraggio-per-rafforzare-l-assistenza-alle-imprese"
+  },
+  {
+    "data": "2026-12-01",
+    "tema": "Prassi",
+    "titolo": "Interpello n. 236/2026: esenzione plusvalenze start up anche dopo cessioni parziali",
+    "sintesi": "Con la risposta a interpello n. 236 del 1° dicembre 2026 l'Agenzia delle Entrate esamina l'esenzione delle plusvalenze da cessione di partecipazioni in start up innovative prevista dall'art. 14 del DL n. 73/2021, per quote sottoscritte tra il 1° giugno 2021 e il 31 dicembre 2025 e detenute per almeno tre anni. Secondo l'Agenzia, il requisito del triennio va verificato distintamente per ciascuna cessione, per cui le cessioni parziali effettuate prima del termine non precludono l'esenzione sulla partecipazione residua detenuta per almeno tre anni.",
+    "fonte": "IPSOA",
+    "url": "https://www.ipsoa.it/documents/quotidiano/2026/12/02/cessione-partecipazioni-start-up-innovative-regime-esenzione-plusvalenze"
+  },
+  {
     "data": "2026-11-30",
     "tema": "Scadenze",
     "titolo": "Mini contratti di sviluppo automotive: domande dalle ore 12 del 30 novembre 2026",
@@ -73,26 +89,10 @@
   },
   {
     "data": "2026-11-24",
-    "tema": "Lavoro e previdenza",
-    "titolo": "Perequazione delle pensioni: aumento provvisorio del 3,2% dal 1° gennaio 2027",
-    "sintesi": "Il decreto interministeriale del 13 novembre 2026, pubblicato nella Gazzetta Ufficiale n. 274 del 24 novembre 2026, fissa in via provvisoria al 3,2% la percentuale di perequazione delle pensioni dal 1° gennaio 2027, salvo conguaglio in sede di perequazione per l'anno successivo. Il decreto conferma in via definitiva all'1,4% la percentuale applicata dal 1° gennaio 2026.",
-    "fonte": "IPSOA",
-    "url": "https://www.ipsoa.it/documents/quotidiano/2026/11/25/perequazione-pensioni-3-2-1-gennaio-2027"
-  },
-  {
-    "data": "2026-11-24",
     "tema": "Prassi",
     "titolo": "Interpello n. 232/2026: credito ZES unica e cambio di indirizzo nello stesso Comune",
     "sintesi": "Con la risposta a interpello n. 232 del 24 novembre 2026 l'Agenzia delle Entrate chiarisce che il trasferimento della struttura produttiva a un diverso indirizzo all'interno dello stesso Comune non comporta la perdita del credito d'imposta ZES unica. Il nuovo indirizzo può essere indicato nel quadro B della comunicazione integrativa, purché non aumentino l'importo complessivo dell'investimento, il numero dei progetti e il numero delle strutture produttive.",
     "fonte": "Fisco Oggi",
     "url": "https://www.fiscooggi.it/portale/-/il-cambio-d-indirizzo-dentro-il-comune-non-pregiudica-il-credito-zes-previsto"
-  },
-  {
-    "data": "2026-11-24",
-    "tema": "Prassi",
-    "titolo": "Interpello n. 229/2026: detrazione IVA su lavori in immobili strumentali poi abitativi",
-    "sintesi": "Con la risposta a interpello n. 229 del 24 novembre 2026 l'Agenzia delle Entrate chiarisce che l'IVA sugli interventi di ristrutturazione eseguiti su un immobile ancora strumentale al momento della spesa è detraibile secondo le regole ordinarie, anche se l'immobile diventerà abitativo, e che il cambio di destinazione d'uso non comporta automaticamente la rettifica della detrazione. Resta invece indetraibile l'IVA sulle successive spese di gestione, manutenzione e arredamento delle unità divenute abitative.",
-    "fonte": "Fisco Oggi",
-    "url": "https://www.fiscooggi.it/portale/-/fabbricati-che-saranno-abitazioni-ok-alla-detrazione-dell-iva"
   }
 ]
