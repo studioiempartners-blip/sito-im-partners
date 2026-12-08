@@ -1,5 +1,13 @@
 [
   {
+    "data": "2026-12-05",
+    "tema": "Scadenze",
+    "titolo": "Acconto dell'imposta sostitutiva sul TFR: versamento entro il 16 dicembre 2026",
+    "sintesi": "Entro il 16 dicembre 2026 i datori di lavoro, in qualità di sostituti d'imposta, versano l'acconto dell'imposta sostitutiva del 17% sulle rivalutazioni del TFR, pari al 90% dell'imposta determinata con il metodo storico o previsionale ai sensi dell'art. 11, comma 4, del D.Lgs. n. 47/2000. Il versamento si effettua con modello F24 e codice tributo 1712, mentre il saldo è dovuto entro il 16 febbraio 2027 con codice tributo 1713.",
+    "fonte": "Eutekne.info",
+    "url": "https://www.eutekne.info/Sezioni/Articolo.aspx?ID=1134923"
+  },
+  {
     "data": "2026-12-04",
     "tema": "Scadenze",
     "titolo": "Rottamazione dei ruoli degli enti territoriali: domande entro il 15 dicembre 2026",
@@ -9,19 +17,11 @@
   },
   {
     "data": "2026-12-03",
-    "tema": "Prassi",
-    "titolo": "Partita IVA online per artisti e professionisti: attivo il servizio dell'Agenzia",
-    "sintesi": "L'Agenzia delle Entrate ha reso disponibile nell'area riservata del proprio sito, con accesso tramite SPID, CIE o CNS, il servizio per presentare online la dichiarazione di inizio attività e ottenere la partita IVA, secondo le regole del provvedimento del 5 novembre 2026. Il servizio è riservato alle persone fisiche che avviano in Italia un'attività artistica o professionale non soggetta a iscrizione nel Registro delle imprese o nel REA, iniziata da non più di 30 giorni, e va utilizzato direttamente dal titolare.",
-    "fonte": "Fisco Oggi",
-    "url": "https://www.fiscooggi.it/portale/-/apertura-online-della-partita-iva-attiva-per-artisti-e-professionisti"
-  },
-  {
-    "data": "2026-12-03",
-    "tema": "Prassi",
-    "titolo": "Interpello n. 238/2026: imposta di bollo sugli accordi tra ASL e Commissione ministeriale",
-    "sintesi": "Con la risposta a interpello n. 238 del 3 dicembre 2026 l'Agenzia delle Entrate esamina il trattamento, ai fini dell'imposta di bollo, di un accordo di collaborazione concluso tra la Commissione di un Ministero e un'ASL. Secondo l'Agenzia, la natura pubblica dei soggetti coinvolti, le finalità di interesse generale delle attività o il finanziamento con risorse europee non sono di per sé sufficienti per beneficiare dell'esenzione.",
-    "fonte": "Eutekne.info",
-    "url": "https://www.eutekne.info/Sezioni/Articolo.aspx?ID=1134817"
+    "tema": "Giurisprudenza",
+    "titolo": "Cassazione, ord. n. 30935/2026: fermo e ipoteca sullo stesso credito solo se proporzionati",
+    "sintesi": "Con l'ordinanza n. 30935/2026 la Corte di cassazione ha affermato che l'adozione contestuale del fermo amministrativo e dell'iscrizione ipotecaria per il medesimo credito erariale, pur non vietata dalla legge, è subordinata al rispetto dei principi di ragionevolezza e proporzionalità. La Corte ha accolto il ricorso di un contribuente destinatario di nove cartelle, rinviando al giudice di merito la verifica in concreto della proporzionalità del fermo aggiunto all'ipoteca.",
+    "fonte": "Il Sole 24 Ore",
+    "url": "https://ntplusfisco.ilsole24ore.com/art/fermo-piu-ipoteca-valutare-caso-caso-AJin6bcC"
   },
   {
     "data": "2026-12-03",
@@ -40,20 +40,28 @@
     "url": "https://www.eutekne.info/Sezioni/Articolo.aspx?ID=1134840"
   },
   {
+    "data": "2026-12-03",
+    "tema": "Prassi",
+    "titolo": "Interpello n. 238/2026: imposta di bollo sugli accordi tra ASL e Commissione ministeriale",
+    "sintesi": "Con la risposta a interpello n. 238 del 3 dicembre 2026 l'Agenzia delle Entrate esamina il trattamento, ai fini dell'imposta di bollo, di un accordo di collaborazione concluso tra la Commissione di un Ministero e un'ASL. Secondo l'Agenzia, la natura pubblica dei soggetti coinvolti, le finalità di interesse generale delle attività o il finanziamento con risorse europee non sono di per sé sufficienti per beneficiare dell'esenzione.",
+    "fonte": "Eutekne.info",
+    "url": "https://www.eutekne.info/Sezioni/Articolo.aspx?ID=1134817"
+  },
+  {
+    "data": "2026-12-03",
+    "tema": "Prassi",
+    "titolo": "Partita IVA online per artisti e professionisti: attivo il servizio dell'Agenzia",
+    "sintesi": "L'Agenzia delle Entrate ha reso disponibile nell'area riservata del proprio sito, con accesso tramite SPID, CIE o CNS, il servizio per presentare online la dichiarazione di inizio attività e ottenere la partita IVA, secondo le regole del provvedimento del 5 novembre 2026. Il servizio è riservato alle persone fisiche che avviano in Italia un'attività artistica o professionale non soggetta a iscrizione nel Registro delle imprese o nel REA, iniziata da non più di 30 giorni, e va utilizzato direttamente dal titolare.",
+    "fonte": "Fisco Oggi",
+    "url": "https://www.fiscooggi.it/portale/-/apertura-online-della-partita-iva-attiva-per-artisti-e-professionisti"
+  },
+  {
     "data": "2026-12-02",
     "tema": "Lavoro e previdenza",
     "titolo": "INPS, circolare n. 119/2026: rilevazione delle retribuzioni contrattuali in agricoltura",
     "sintesi": "Con la circolare n. 119 del 2 dicembre 2026 l'INPS fornisce le istruzioni per la rilevazione annuale delle retribuzioni medie provinciali degli operai agricoli a tempo determinato e indeterminato, valide per il 2027. Le strutture territoriali devono verificare i contratti collettivi provinciali vigenti alla data del 30 ottobre 2026.",
     "fonte": "INPS",
     "url": "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.circolare-numero-119-del-02-12-2026_16433.html"
-  },
-  {
-    "data": "2026-12-01",
-    "tema": "Norme",
-    "titolo": "Dal 1° al 31 dicembre sospesi avvisi bonari e lettere di compliance",
-    "sintesi": "In base all'art. 10 del D.Lgs. n. 1/2024, dal 1° al 31 dicembre 2026 l'Agenzia delle Entrate non invia, salvo casi di indifferibilità e urgenza, comunicazioni degli esiti dei controlli automatizzati e formali, comunicazioni sui redditi a tassazione separata e lettere di compliance. La sospensione riguarda solo l'invio delle comunicazioni e non i termini di pagamento.",
-    "fonte": "Il Sole 24 Ore",
-    "url": "https://ntplusfisco.ilsole24ore.com/art/fisco-pausa-dicembre-comunicazioni-e-lettere-compliance-sospese-fino-fine-2026-AJwyDXYC"
   },
   {
     "data": "2026-12-01",
@@ -72,12 +80,12 @@
     "url": "https://www.agenziaentrate.gov.it/portale/-/zes-unica-intesa-tra-dipartimento-per-il-sud-e-agenzia-delle-entrate.-scambio-di-informazioni-e-monitoraggio-per-rafforzare-l-assistenza-alle-imprese"
   },
   {
-    "data": "2026-11-30",
-    "tema": "Prassi",
-    "titolo": "Interpello n. 234/2026: devoluzione del patrimonio se la SSD perde la qualifica",
-    "sintesi": "Con la risposta a interpello n. 234 del 30 novembre 2026 l'Agenzia delle Entrate esamina il caso di una società sportiva dilettantistica che rinuncia alla qualifica e prosegue l'attività come s.r.l. ordinaria. Secondo l'Agenzia, la società deve devolvere a fini sportivi l'incremento patrimoniale maturato nei periodi d'imposta in cui ha fruito dei regimi agevolativi, estendendo i chiarimenti già resi per le ONLUS.",
-    "fonte": "Eutekne.info",
-    "url": "https://www.eutekne.info/Sezioni/Articolo.aspx?ID=1134083"
+    "data": "2026-12-01",
+    "tema": "Norme",
+    "titolo": "Dal 1° al 31 dicembre sospesi avvisi bonari e lettere di compliance",
+    "sintesi": "In base all'art. 10 del D.Lgs. n. 1/2024, dal 1° al 31 dicembre 2026 l'Agenzia delle Entrate non invia, salvo casi di indifferibilità e urgenza, comunicazioni degli esiti dei controlli automatizzati e formali, comunicazioni sui redditi a tassazione separata e lettere di compliance. La sospensione riguarda solo l'invio delle comunicazioni e non i termini di pagamento.",
+    "fonte": "Il Sole 24 Ore",
+    "url": "https://ntplusfisco.ilsole24ore.com/art/fisco-pausa-dicembre-comunicazioni-e-lettere-compliance-sospese-fino-fine-2026-AJwyDXYC"
   },
   {
     "data": "2026-11-30",
@@ -86,13 +94,5 @@
     "sintesi": "Con la risposta a interpello n. 235 del 30 novembre 2026 l'Agenzia delle Entrate chiarisce che l'imposta sostitutiva del 5% prevista dall'art. 1, comma 7, della legge n. 199/2025 per gli incrementi retributivi da rinnovi contrattuali sottoscritti tra il 1° gennaio 2024 e il 31 dicembre 2026 si applica anche agli arretrati relativi ad annualità precedenti, purché corrisposti nel 2026. Restano escluse le somme erogate a titolo di una tantum.",
     "fonte": "Agenzia delle Entrate",
     "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10443592/Risposta+n.+235_2026/9ec6527d-7bbd-0cd9-7d57-5412a7adb3e9"
-  },
-  {
-    "data": "2026-11-30",
-    "tema": "Scadenze",
-    "titolo": "Mini contratti di sviluppo automotive: domande dalle ore 12 del 30 novembre 2026",
-    "sintesi": "Con il decreto direttoriale dell'11 novembre 2026 il Ministero delle Imprese e del Made in Italy ha fissato termini e modalità di presentazione delle domande per i Mini contratti di sviluppo della filiera automotive, con una dotazione di 300 milioni di euro per programmi di investimento tra 5 e 20 milioni di euro. Le domande si presentano dalle ore 12 del 30 novembre 2026 tramite la piattaforma informatica del Ministero e sono esaminate in ordine cronologico fino a esaurimento delle risorse.",
-    "fonte": "FiscoeTasse",
-    "url": "https://www.fiscoetasse.com/new-rassegna-stampa/4807-mini-contratti-di-sviluppo-fondo-perduto-per-le-imprese-con-domande-dal-3011.html"
   }
 ]
