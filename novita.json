@@ -33,6 +33,14 @@
   },
   {
     "data": "2026-12-03",
+    "tema": "Lavoro e previdenza",
+    "titolo": "INPS: Libretto Famiglia e prestazioni occasionali, ricariche di dicembre con pagoPA",
+    "sintesi": "Con un comunicato del 3 dicembre 2026 l'INPS informa che i versamenti effettuati con modello F24 nel mese di dicembre potrebbero essere accreditati in ritardo sul portafoglio elettronico del Libretto Famiglia e del contratto di prestazioni occasionali, a causa di procedure di rendicontazione non gestite dall'Istituto. Per le prestazioni di dicembre 2026 e dei primi giorni di gennaio 2027 l'Istituto raccomanda di effettuare le ricariche tramite pagoPA, poiché in assenza di fondi sufficienti i due strumenti non possono essere utilizzati.",
+    "fonte": "INPS",
+    "url": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.12.libretto-famiglia-e-prestazioni-occasionali-indicazioni-operative.html"
+  },
+  {
+    "data": "2026-12-03",
     "tema": "Prassi",
     "titolo": "Interpello n. 237/2026: credito d'imposta prima casa e nuda proprietà",
     "sintesi": "Con la risposta a interpello n. 237 del 3 dicembre 2026 l'Agenzia delle Entrate esamina la spettanza e il calcolo del credito d'imposta per il riacquisto della prima casa. Il caso riguarda un immobile agevolato trasferito in più momenti successivi e l'applicabilità del credito anche al riacquisto della sola nuda proprietà.",
@@ -86,13 +94,5 @@
     "sintesi": "In base all'art. 10 del D.Lgs. n. 1/2024, dal 1° al 31 dicembre 2026 l'Agenzia delle Entrate non invia, salvo casi di indifferibilità e urgenza, comunicazioni degli esiti dei controlli automatizzati e formali, comunicazioni sui redditi a tassazione separata e lettere di compliance. La sospensione riguarda solo l'invio delle comunicazioni e non i termini di pagamento.",
     "fonte": "Il Sole 24 Ore",
     "url": "https://ntplusfisco.ilsole24ore.com/art/fisco-pausa-dicembre-comunicazioni-e-lettere-compliance-sospese-fino-fine-2026-AJwyDXYC"
-  },
-  {
-    "data": "2026-11-30",
-    "tema": "Prassi",
-    "titolo": "Interpello n. 235/2026: imposta sostitutiva del 5% anche sugli arretrati dei rinnovi",
-    "sintesi": "Con la risposta a interpello n. 235 del 30 novembre 2026 l'Agenzia delle Entrate chiarisce che l'imposta sostitutiva del 5% prevista dall'art. 1, comma 7, della legge n. 199/2025 per gli incrementi retributivi da rinnovi contrattuali sottoscritti tra il 1° gennaio 2024 e il 31 dicembre 2026 si applica anche agli arretrati relativi ad annualità precedenti, purché corrisposti nel 2026. Restano escluse le somme erogate a titolo di una tantum.",
-    "fonte": "Agenzia delle Entrate",
-    "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10443592/Risposta+n.+235_2026/9ec6527d-7bbd-0cd9-7d57-5412a7adb3e9"
   }
 ]
