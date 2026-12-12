@@ -396,6 +396,10 @@ function start() {
   doc.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open >= 0) close(); });
   const lerp = MathUtils.lerp, sm = (x) => x * x * (3 - 2 * x), { damp } = MathUtils;
   const KEYS = ['ax', 'ay', 'as', 'rot', 'rays', 'ring', 'sh', 'chip'];
+  // tendina aperta: la "&" passa dietro le voci, le tessere le girano intorno
+  let menuOn = false, menuB = 0;
+  const MENU = () => (mobile ? A(0.05, 0.6, 0.5, 0, 1, 1.15, -1, 0, 0) : A(0.5, 0.0, 0.95, 0, 1, 1.2, -1, 0, 0));
+  doc.addEventListener('imp:menu', (e) => { menuOn = !!(e.detail && e.detail.on); if (menuOn && open >= 0) close(); loop(); if (paused) frame(performance.now(), true); });
   const cur = { ax: 0, ay: 0, as: 1, rot: 0, rays: 0.5, ring: 1, sh: 0, chip: 0 };
   function target() {
     const i0 = Math.max(0, Math.min(K.length - 1, Math.floor(p))), i1 = Math.min(K.length - 1, i0 + 1);
@@ -403,6 +407,7 @@ function start() {
     KEYS.forEach((key) => { out[key] = lerp(a[key], b[key], f); });
     out.focus = tiles.map((_, j) => (a.f === j ? 1 - f : 0) + (b.f === j ? f : 0));
     if (vet > 0.001) { KEYS.forEach((key) => { out[key] = lerp(out[key], V[key], vet); }); out.focus = out.focus.map((x) => x * (1 - vet)); }
+    if (menuB > 0.001) { const M = MENU(); KEYS.forEach((key) => { out[key] = lerp(out[key], M[key], menuB); }); out.focus = out.focus.map((x) => x * (1 - menuB)); }
     return out;
   }
 
@@ -414,6 +419,7 @@ function start() {
     if (!paused) { orb += dt * (hover >= 0 || open >= 0 ? 0.15 : 1); time += dt; }
     const L = (a, b, l) => (instant ? b : damp(a, b, l, dt));
     vet = L(vet, vetOn ? 1 : 0, 1.6);
+    menuB = L(menuB, menuOn ? 1 : 0, 3);
     p = L(p, pT, 6);
     const T = target();
     for (const key in cur) cur[key] = L(cur[key], T[key], 3.2);
@@ -476,7 +482,7 @@ function start() {
   const pauseBtn = doc.getElementById('st-pause');
   let running = false;
   function loop() {
-    const need = !doc.hidden && !paused && st > 0.01;
+    const need = !doc.hidden && !paused && (st > 0.01 || menuOn || menuB > 0.01);
     if (need && !running) { last = performance.now(); renderer.setAnimationLoop((t) => frame(t)); running = true; }
     if (!need && running) { renderer.setAnimationLoop(null); running = false; }
   }

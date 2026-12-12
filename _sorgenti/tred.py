@@ -195,6 +195,57 @@ def header(fn):
 </header>'''
 
 
+# icone (viewBox 48) per le voci della tendina, uguali alle tessere 3D
+OV_ICONS = {
+    'serv': '<path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8M18 22h14M18 29h14M18 36h8"/>',
+    'studio': '<path d="M6 18 24 7l18 11M8 41h32M10 18h28"/><path d="M14 22v15M24 22v15M34 22v15"/>',
+    'met': '<path d="M10 12h28v28H10zM10 20h28M17 8v8M31 8v8"/><path d="M16 27h4M24 27h4M16 33h4M24 33h4"/>',
+    'inc': '<path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8M17 30l5 5 9-11"/>',
+    'con': '<path d="M8 10h32v22H22l-9 8v-8H8z"/><path d="M15 19h18M15 25h12"/>',
+}
+
+
+def tendina(fn):
+    """Menu a tendina in 3D (telefono e tablet), con le stesse voci del menù principale."""
+    home = fn == 'index.html'
+    en = fn.startswith('en/')
+    H = '' if home else '/'
+    cur_sub = ''
+    if en:
+        main = [('serv', 'Services', '/#servizi', 'Five practice areas'), ('studio', 'The firm', '/#studio', 'Two partners, one point of contact'),
+                ('met', 'Process', '/#metodo', 'From first meeting to ongoing support'), ('inc', 'Plans', '/#incarichi', 'Three ways to work with us'),
+                ('con', 'Contact', '/contatti/', 'By appointment, in Aversa')]
+        sub = [('Deadlines', '/scadenze/'), ('Tools', '/strumenti/'), ('Partners', '/professionisti/'), ('Legal notes', '/note-legali/'), ('Italiano', '/')]
+        close, cta, subl, cur = 'Close the menu', ('Book a meeting', '/contatti/'), 'Other pages', ''
+    else:
+        main = [('serv', 'Servizi', H + '#servizi', 'Cinque aree di attività'), ('studio', 'Studio', H + '#studio', 'Due professionisti, un interlocutore'),
+                ('met', 'Metodo', H + '#metodo', "Dal primo incontro all'affiancamento"), ('inc', 'Incarichi', H + '#incarichi', 'Tre modi di lavorare con noi'),
+                ('con', 'Contatti', '#contatti' if home else '/contatti/', 'Su appuntamento, ad Aversa')]
+        sub = [('Scadenze e novità', '/scadenze/'), ('Strumenti', '/strumenti/'), ('Professionisti', '/professionisti/'),
+               ('Aree di attività', '/aree/'), ('Lo studio', '/studio/'), ('Note legali', '/note-legali/'), ('English', '/en/')]
+        close, cta, subl = 'Chiudi il menu', ('Richiedi un incontro', '#contatti' if home else '/contatti/'), 'Altre pagine'
+        cur = ('serv' if fn.startswith('aree/') else 'studio' if fn.startswith(('studio/', 'professionisti/'))
+               else 'con' if fn.startswith('contatti/') else '')
+        cur_sub = {'scadenze/index.html': '/scadenze/', 'strumenti/index.html': '/strumenti/', 'professionisti/index.html': '/professionisti/',
+                   'aree/index.html': '/aree/', 'studio/index.html': '/studio/', 'note-legali/index.html': '/note-legali/'}.get(fn, '')
+    arr = '<i aria-hidden="true">&#8594;</i>'
+    li = ''.join(
+        f'<li style="--i:{i}"><a href="{h}"' + (' aria-current="page"' if k == cur else '') +
+        f'><span class="ov-ic" aria-hidden="true"><svg viewBox="0 0 48 48">{OV_ICONS[k]}</svg></span>'
+        f'<span class="ov-t"><span class="ov-n">{i + 1:02d}</span>{t}<small>{d}</small></span>{arr}</a></li>'
+        for i, (k, t, h, d) in enumerate(main))
+    sb = ''.join(f'<a href="{h}"' + (' aria-current="page"' if h == cur_sub else '') +
+                 (' hreflang="en"' if h == '/en/' else ' hreflang="it"' if (en and h == '/') else '') + f'>{t}</a>' for t, h in sub)
+    return (f'<div class="ov" id="menu" hidden>\n'
+            f'  <div class="ov-top"><img src="/assets/logo.png" alt="I&amp;M Partners Commercialisti" width="900" height="218">'
+            f'<button class="ov-x" id="menu-chiudi" type="button" aria-label="{close}"><span aria-hidden="true"></span></button></div>\n'
+            f'  <nav class="ov-main" aria-label="Menu"><ol>{li}</ol></nav>\n'
+            f'  <nav class="ov-sub" aria-label="{subl}">{sb}</nav>\n'
+            f'  <div class="ov-foot"><a class="pill" href="{cta[1]}">{cta[0]} {arr}</a>'
+            f'<a href="tel:+393317007176">+39 331 700 7176</a><a href="mailto:studioiempartners@gmail.com">studioiempartners@gmail.com</a></div>\n'
+            f'</div>')
+
+
 def footer(en):
     if en:
         h = 'Have something<br>in mind?'
@@ -232,8 +283,8 @@ def applica():
     # 1. foglio di stile
     css_p = ROOT / 'assets' / 'style.css'
     css = css_p.read_text(encoding='utf-8')
-    if '/* ===== tred' not in css:
-        css_p.write_text(css + '\n/* ===== tred: strato 3D ===== */\n' + (SRC / 'tred.css').read_text(encoding='utf-8'), encoding='utf-8')
+    css = css.split('\n/* ===== tred: strato 3D ===== */\n')[0]
+    css_p.write_text(css + '\n/* ===== tred: strato 3D ===== */\n' + (SRC / 'tred.css').read_text(encoding='utf-8'), encoding='utf-8')
     head_add = ('<link rel="preload" href="/fonts/urbanist-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>'
                 f'<script src="/assets/tilt.js?v={ver("tilt.js")}" defer></script>'
                 f'<script type="module" src="/assets/story3d.js?v={ver("story3d.js")}"></script>')
@@ -264,11 +315,18 @@ def applica():
             if m:
                 s = s[:m.start()] + m.group(1) + f'<section class="{m.group(2)} vs-hero"' + s[m.end():]
         p.write_text(s, encoding='utf-8')
+    # 1b. menu a tendina: sempre rigenerato (operazione ripetibile)
+    for fn in pages:
+        p = ROOT / fn
+        s = p.read_text(encoding='utf-8')
+        s2 = re.sub(r'<div class="ov" id="menu" hidden>.*?\n</div>', lambda m: tendina(fn), s, count=1, flags=re.S)
+        if s2 != s:
+            p.write_text(s2, encoding='utf-8')
     # 2. versioni aggiornate per gli asset modificati
     for fn in pages:
         p = ROOT / fn
         s = p.read_text(encoding='utf-8')
-        for a in ('style.css', 'site.js', 'scadenze.js', 'strumenti.js'):
+        for a in ('style.css', 'site.js', 'scadenze.js', 'strumenti.js', 'story3d.js', 'home.js', 'tilt.js'):
             if (ROOT / 'assets' / a).exists():
                 s = re.sub(rf'/assets/{re.escape(a)}\?v=[0-9a-f]+', f'/assets/{a}?v={ver(a)}', s)
         p.write_text(s, encoding='utf-8')
