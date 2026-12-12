@@ -6,7 +6,7 @@ import {
   ExtrudeGeometry, MeshPhysicalMaterial, MeshBasicMaterial, DirectionalLight,
   PMREMGenerator, AgXToneMapping, MathUtils, Box3, Vector3, SRGBColorSpace,
   PlaneGeometry, CanvasTexture, Sprite, SpriteMaterial, AdditiveBlending, ShaderMaterial,
-  BufferGeometry, Float32BufferAttribute, Points, PointsMaterial, Vector2, Raycaster
+  BufferGeometry, Float32BufferAttribute, Points, PointsMaterial, Vector2, Raycaster, CylinderGeometry, TorusGeometry, BoxGeometry, SphereGeometry, LineDashedMaterial, Line
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -15,6 +15,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import AMP from './amp-data.js';
+import SYM from './sym-data.js';
 
 const doc = document, root = doc.documentElement;
 const GEO = '"Urbanist", "Helvetica Neue", Arial, sans-serif';
@@ -195,6 +196,59 @@ function start() {
   flare.position.set((top[0] * k - ctr.x) * fit, (top[1] * k - ctr.y) * fit + 0.02, 0.2);
   flare.scale.setScalar(1.4); ampSpin.add(flare);
 
+
+  // ---- simboli 3D per area, in oro: girano su se stessi mentre orbitano ----
+  const symMat = new MeshPhysicalMaterial({ color: '#d4b277', metalness: 1, roughness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.12, emissive: '#2a1d08', emissiveIntensity: 1 });
+  const glyph = (ch) => {
+    const k2 = 1 / 1000;
+    const shp = SYM[ch].map(({ o, h }) => {
+      const sh = new Shape(o.map((q) => ({ x: q[0] * k2, y: q[1] * k2 })));
+      sh.holes = h.map((hh) => new Path(hh.map((q) => ({ x: q[0] * k2, y: q[1] * k2 }))));
+      return sh;
+    });
+    const g = new ExtrudeGeometry(shp, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.012, bevelSegments: 2, curveSegments: 3 });
+    g.computeBoundingBox(); const b = g.boundingBox, c = b.getCenter(new Vector3()), hgt = Math.max(b.max.y - b.min.y, b.max.x - b.min.x);
+    g.translate(-c.x, -c.y, -c.z); g.scale(1.05 / hgt, 1.05 / hgt, 1.6 / hgt);
+    return new Mesh(g, symMat);
+  };
+  const part = (geo, x, y, z, rx, rz) => { const m = new Mesh(geo, symMat); m.position.set(x || 0, y || 0, z || 0); if (rx) m.rotation.x = rx; if (rz) m.rotation.z = rz; return m; };
+  function bars() {           // contabilità: istogramma con piano
+    const g = new Group();
+    [[-0.3, 0.38], [0, 0.66], [0.3, 0.94]].forEach(([x, h]) => g.add(part(new BoxGeometry(0.2, h, 0.2), x, -0.47 + h / 2)));
+    g.add(part(new BoxGeometry(0.9, 0.04, 0.34), 0, -0.5));
+    return g;
+  }
+  function globe() {          // internazionalizzazione: globo a meridiani e paralleli
+    const g = new Group(), r = 0.5, tub = 0.022;
+    for (let i = 0; i < 3; i++) { const m = part(new TorusGeometry(r, tub, 8, 48)); m.rotation.y = (i / 3) * Math.PI; g.add(m); }
+    g.add(part(new TorusGeometry(r, tub, 8, 48), 0, 0, 0, Math.PI / 2));
+    [0.28, -0.28].forEach((y) => g.add(part(new TorusGeometry(Math.sqrt(r * r - y * y), tub * 0.8, 8, 40), 0, y, 0, Math.PI / 2)));
+    g.add(new Mesh(new SphereGeometry(r * 0.96, 24, 16), new MeshPhysicalMaterial({ color: '#14151f', roughness: 0.4, metalness: 0.2, transparent: true, opacity: 0.55 })));
+    return g;
+  }
+  function scales() {         // crisi d'impresa: bilancia
+    const g = new Group(), tin = new CylinderGeometry(0.012, 0.012, 0.36, 6);
+    g.add(part(new CylinderGeometry(0.03, 0.03, 0.9, 10), 0, 0));
+    g.add(part(new CylinderGeometry(0.2, 0.26, 0.06, 20), 0, -0.47));
+    g.add(part(new BoxGeometry(0.98, 0.035, 0.035), 0, 0.4));
+    g.add(part(new SphereGeometry(0.05, 12, 8), 0, 0.47));
+    [-0.46, 0.46].forEach((x) => {
+      g.add(part(tin, x - 0.07, 0.23, 0, 0, 0.2)); g.add(part(tin, x + 0.07, 0.23, 0, 0, -0.2));
+      g.add(part(new CylinderGeometry(0.17, 0.11, 0.05, 20), x, 0.04));
+    });
+    return g;
+  }
+  function clock() {          // scadenze: orologio
+    const g = new Group();
+    g.add(part(new TorusGeometry(0.46, 0.045, 10, 48)));
+    g.add(part(new BoxGeometry(0.05, 0.3, 0.04), 0, 0.13, 0.03));
+    const m = part(new BoxGeometry(0.04, 0.24, 0.04), 0.085, -0.06, 0.03, 0, 1.0); g.add(m);
+    g.add(part(new SphereGeometry(0.06, 12, 8), 0, 0, 0.04));
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, q = i % 3 === 0; const t = part(new BoxGeometry(q ? 0.04 : 0.025, q ? 0.1 : 0.06, 0.03), Math.sin(a) * 0.35, Math.cos(a) * 0.35, 0, 0, -a); g.add(t); }
+    return g;
+  }
+  const SYMS = [() => glyph('%'), () => glyph('§'), bars, globe, scales, clock, () => glyph('÷'), () => glyph('@'), () => glyph('€'), null];
+  const hitGeo = new SphereGeometry(0.62, 10, 8), hitMat = new MeshBasicMaterial({ visible: false });
   // tessere
   const body = new RoundedBoxGeometry(1, 1, 0.24, 4, 0.16);
   const bodyMat = new MeshPhysicalMaterial({ color: '#15161f', metalness: 0.15, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35, envMapIntensity: 0.18 });
@@ -202,23 +256,28 @@ function start() {
   const face = new PlaneGeometry(1, 1);
   const cardCanv = [];
   const tiles = ICONS.map((paths, j) => {
-    const g = new Group();
-    const bm = new Mesh(body, bodyMat); g.add(bm);
-    const iconMat = new MeshBasicMaterial({ map: iconTexture(paths), transparent: true, depthWrite: false, toneMapped: false, color: GOLD.clone() });
-    const icon = new Mesh(face, iconMat); icon.scale.setScalar(0.56); icon.position.z = 0.125; g.add(icon);
+    const g = new Group(), card = new Group(); g.add(card);
+    const cardBody = new Mesh(body, bodyMat); card.add(cardBody);
+    const iconMat = new MeshBasicMaterial({ map: iconTexture(paths), transparent: true, depthWrite: false, toneMapped: false, color: GOLD.clone(), opacity: 0 });
+    const icon = new Mesh(face, iconMat); icon.scale.setScalar(0.56); icon.position.z = 0.125; card.add(icon);
+    const sym = new Group(); g.add(sym);
+    if (SYMS[j]) sym.add(SYMS[j]());
+    const sMat = symMat.clone(); sym.traverse((o) => { if (o.isMesh && o.material === symMat) o.material = sMat; });
+    const bm = new Mesh(hitGeo, hitMat); g.add(bm);           // area sensibile per tocco e clic
     let cardMat = null;
     if (j < 8 || j === 9) {
       const c = cardCanvas(paths, CARDS[j] || { t: 'Assistenza', s: 'continuativa', a: ['12', 'mesi'], b: ['1', 'referente'] });
       cardCanv[j] = c;
       cardMat = new MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, opacity: 0 });
-      const card = new Mesh(face, cardMat); card.scale.setScalar(0.94); card.position.z = 0.127; g.add(card);
+      const cf = new Mesh(face, cardMat); cf.scale.setScalar(0.94); cf.position.z = 0.127; card.add(cf);
     }
     const frameMat = new MeshBasicMaterial({ map: frameTex, transparent: true, depthWrite: false, blending: AdditiveBlending, toneMapped: false, color: GOLD.clone() });
-    const frame = new Mesh(face, frameMat); frame.position.z = 0.128; g.add(frame);
+    const frame = new Mesh(face, frameMat); frame.position.z = 0.128; card.add(frame);
     const haloMat = new SpriteMaterial({ map: haloTex, blending: AdditiveBlending, depthWrite: false, transparent: true, color: GOLD.clone(), opacity: 0.1 });
     const halo = new Sprite(haloMat); halo.scale.setScalar(2.3); halo.position.z = -0.15; g.add(halo);
+    const ph = Math.random() * 6.28;
     scene.add(g);
-    return { g, bm, j, iconMat, cardMat, frameMat, haloMat, hov: 0, focus: 0, a0: (Math.min(j, 8) / 9) * Math.PI * 2, jit: Math.sin(j * 1.7), extra: j === 9 };
+    return { g, card, sym, sMat, ph, bm, j, iconMat, cardMat, frameMat, haloMat, hov: 0, focus: 0, a0: (Math.min(j, 8) / 9) * Math.PI * 2, jit: Math.sin(j * 1.7), extra: j === 9 };
   });
   // i caratteri arrivano dopo: ridisegna le schede quando Urbanist è pronta
   const redraw = () => tiles.forEach((t, j) => { if (cardCanv[j] && j < 8) { cardCanvas(ICONS[j], CARDS[j], cardCanv[j]); t.cardMat.map.needsUpdate = true; } });
@@ -232,6 +291,15 @@ function start() {
   planCard({ n: 'Assistenza continuativa', v: 'Annuale' });
   doc.addEventListener('imp:piano', (e) => planCard(e.detail));
 
+
+  // ---- anelli d'orbita tecnici: tratteggiati, con punti luminosi che scorrono ----
+  const ringPts = (fn) => { const a = []; for (let i = 0; i <= 160; i++) { const t = (i / 160) * Math.PI * 2; a.push(...fn(t)); } const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(a, 3)); return g; };
+  const ringA = new Line(ringPts((t) => [Math.cos(t), Math.sin(t), Math.sin(t)]), new LineDashedMaterial({ color: '#d6b67a', dashSize: 0.03, gapSize: 0.025, transparent: true, opacity: 0.45, toneMapped: false }));
+  const ringB = new Line(ringPts((t) => [Math.cos(t), -Math.sin(t) * 0.35, Math.sin(t)]), new LineDashedMaterial({ color: '#ece6da', dashSize: 0.012, gapSize: 0.03, transparent: true, opacity: 0.3, toneMapped: false }));
+  ringA.computeLineDistances(); ringB.computeLineDistances();
+  scene.add(ringA, ringB);
+  const nodeMat = new SpriteMaterial({ map: radial([[0, 1], [0.2, 0.6], [1, 0]]), blending: AdditiveBlending, depthWrite: false, transparent: true, color: new Color(1.4, 1.2, 0.85) });
+  const nodes = [0, 2.1, 4.2].map(() => { const n = new Sprite(nodeMat); n.scale.setScalar(0.16); scene.add(n); return n; });
   // stati: 0 titolo, 1-5 aree, 6 incarichi, 7 contatti, 8 chiusura, V vetrina
   // ax/ay in frazioni di mezza larghezza/altezza visibile; f = tessera in primo piano; sh = velo sul testo; chip = etichetta scadenza
   const A = (ax, ay, as, rot, rays, ring, f, sh, chip) => ({ ax, ay, as, rot, rays, ring, f, sh, chip });
@@ -440,30 +508,45 @@ function start() {
     if (shade && !PAGE) shade.style.opacity = cur.sh.toFixed(3);
 
     const R = 1.75 * cur.ring * as;
-    let sparkI = 0, sparkP = null;
+    const KX = mobile ? 0.95 : 1.2, OY = ay - 0.1 * as, OZ = 0.25;
+    // anelli: lo stesso percorso su cui viaggiano i simboli, più uno inclinato al contrario
+    ringA.position.set(ax, OY, OZ); ringA.scale.set(R * KX, R * 0.4, R * 0.75);
+    ringB.position.set(ax, OY + 0.05 * as, OZ); ringB.scale.set(R * KX * 1.28, R * 1.28, R * 0.9);
+    ringB.rotation.z = 0.12;
+    const ringVis = 1 - Math.max(...T.focus) * 0.6;
+    ringA.material.opacity = 0.42 * ringVis; ringB.material.opacity = 0.26 * ringVis;
+    nodes.forEach((n, i) => {
+      const t = orb * (0.35 + i * 0.07) + i * 2.1, onB = i === 1;
+      const x = Math.cos(t), y = onB ? -Math.sin(t) * 0.35 : Math.sin(t), z = Math.sin(t);
+      if (onB) n.position.set(ax + x * R * KX * 1.28, OY + 0.05 * as + y * R * 1.28 * Math.cos(0.12) + x * R * KX * 1.28 * Math.sin(0.12), OZ + z * R * 0.9);
+      else n.position.set(ax + x * R * KX, OY + y * R * 0.4, OZ + z * R * 0.75);
+      n.material.opacity = ringVis;
+    });
     tiles.forEach((t, j) => {
       t.focus = L(t.focus, T.focus[j], 3.5);
       const f = t.focus, fz = j === 9 ? 1 : 0;
       const a = t.a0 + orb * 0.12;
       t.hov = L(t.hov, (hover === j || open === j) ? 1 : 0, 8);
       const hide = t.extra ? 1 - f : 0;            // la tessera dell'incarico esiste solo lì
-      const ox = ax + Math.cos(a) * R * (mobile ? 0.95 : 1.2);
-      const oy = ay + Math.sin(a) * R * 0.4 + t.jit * 0.32 * as - 0.1 * as;
-      const oz = Math.sin(a) * R * 0.75 + 0.25;
+      const ox = ax + Math.cos(a) * R * KX;
+      const oy = OY + Math.sin(a) * R * 0.4;
+      const oz = OZ + Math.sin(a) * R * 0.75;
       const px = ax + FX[fz] * as, py = ay + FY[fz] * as, pz = 2.0;
       t.g.position.set(lerp(ox, px, f), lerp(oy, py, f), lerp(oz, pz, f));
       const base = (0.44 + 0.04 * t.jit) * Math.max(as, 0.5) * (mobile ? 1.15 : 1);
-      t.g.scale.setScalar(Math.max(0.0001, base * (1 + f * 1.55 + t.hov * 0.22) * (1 - hide)));
-      t.g.rotation.y = lerp(-ox * 0.1 + (paused ? 0 : Math.sin(time * 0.6 + j) * 0.18), 0.14, f);
-      t.g.rotation.x = lerp(paused ? 0 : Math.sin(time * 0.5 + j * 2) * 0.14, 0.04, f);
-      t.g.rotation.z = lerp(t.jit * 0.12, 0, f);
+      t.g.scale.setScalar(Math.max(0.0001, base * (1 + f * 1.55 + t.hov * 0.25) * (1 - hide)));
+      // la scheda compare solo in primo piano; il simbolo gira su se stesso in orbita
+      const cs = sm(MathUtils.clamp(f * 1.3 - 0.15, 0, 1));
+      t.card.scale.setScalar(Math.max(0.0001, cs));
+      t.card.rotation.set(0.04 * cs, 0.14 * cs, 0);
+      t.sym.scale.setScalar(Math.max(0.0001, (1 - cs) * (1.25 + t.hov * 0.15)));
+      t.sym.rotation.y = paused ? t.ph : (time * (0.45 + t.hov * 1.4) + t.ph);
+      t.sym.rotation.x = paused ? 0 : Math.sin(time * 0.5 + t.ph) * 0.18;
       const anyF = Math.max(...T.focus), dim = 1 - anyF * 0.4 * (1 - f);
-      t.iconMat.opacity = 1 - f;
-      if (t.cardMat) t.cardMat.opacity = sm(MathUtils.clamp(f * 1.4 - 0.3, 0, 1));
-      t.iconMat.color.copy(GOLD).multiplyScalar(0.9 + f * 1.2);
-      t.frameMat.color.copy(GOLD).multiplyScalar((0.45 + f * 1.6 + t.hov * 2.2) * Math.max(dim, t.hov) * 0.6);
-      t.haloMat.opacity = (0.03 + f * 0.14 + t.hov * 0.2) * Math.max(dim, t.hov);
-      if (f > sparkI) { sparkI = f; sparkP = t.g.position; }
+      if (t.cardMat) t.cardMat.opacity = cs;
+      t.sMat.emissiveIntensity = 1 + t.hov * 3;
+      t.frameMat.color.copy(GOLD).multiplyScalar((0.45 + f * 1.6) * dim * 0.6);
+      t.haloMat.opacity = (0.06 * (1 - cs) + f * 0.12 + t.hov * 0.32) * Math.max(dim, t.hov);
     });
 
     // etichetta "Prossima scadenza" agganciata alla tessera del calendario
