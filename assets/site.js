@@ -3,7 +3,8 @@
   var doc=document, body=doc.body;
 
   /* vecchi indirizzi con # della versione a pagina unica */
-  var old={'#studio':'/studio/','#servizi':'/aree/','#professionisti':'/professionisti/','#scadenze':'/scadenze/','#contatti':'/contatti/','#note-legali':'/note-legali/'};
+  /* #servizi, #studio, #contatti ora sono sezioni della home 3D: restano solo i vecchi indirizzi senza equivalente */
+  var old={'#professionisti':'/professionisti/','#scadenze':'/scadenze/','#note-legali':'/note-legali/'};
   if(location.pathname==='/'&&old[location.hash]){location.replace(old[location.hash]);return;}
 
   /* vetrina d'ingresso: solo in home, una volta per sessione del browser */
