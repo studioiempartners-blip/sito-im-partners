@@ -205,15 +205,17 @@ function start() {
   mI.position.x = -total / 2 + wI / 2;
   amp.position.set(-total / 2 + wI + gap + wA / 2 - ov, -0.12, 0.22);
   mM.position.x = total / 2 - wM / 2;
-  const mono = new Group(); mono.add(mI, amp, mM); mono.scale.setScalar(0.78);
+  const MS = 0.52;   // grandezza del monogramma: più piccolo, più ordinato
+  const mono = new Group(); mono.add(mI, amp, mM); mono.scale.setScalar(MS);
   const ampSpin = new Group(); ampSpin.add(mono);
   const ampRig = new Group(); ampRig.add(ampSpin); scene.add(ampRig);
   // il punto più alto della "&" (come il polpastrello del video): lì c'è il bagliore
   let top = AMP.s[0].o[0];
   AMP.s[0].o.forEach((p) => { if (p[1] > top[1]) top = p; });
   const flare = new Sprite(new SpriteMaterial({ map: flareTexture(), blending: AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false, color: new Color(1.6, 1.4, 1.1) }));
-  flare.position.set(((top[0] * k - ctr.x) * fit + amp.position.x) * 0.78, ((top[1] * k - ctr.y) * fit + amp.position.y + 0.02) * 0.78, 0.4);
-  flare.scale.setScalar(1.4); ampSpin.add(flare);
+  flare.position.set(((top[0] * k - ctr.x) * fit + amp.position.x) * MS, ((top[1] * k - ctr.y) * fit + amp.position.y + 0.02) * MS, 0.3);
+  flare.scale.setScalar(1.0);
+  ampSpin.add(flare);
 
 
   // ---- simboli 3D per area, in oro: girano su se stessi mentre orbitano ----
