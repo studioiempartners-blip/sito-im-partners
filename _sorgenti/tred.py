@@ -60,7 +60,7 @@ def main():
     return f'''<main id="contenuto" class="hm">
 
 <section class="h-hero anc" data-k="0" id="top" aria-labelledby="h-t">
-  <h1 id="h-t">Tutto lo studio.<br><span>A portata di mano.</span></h1>
+  <h1 id="h-t"><span class="h-k">Dottori commercialisti ad Aversa</span>Tutto lo studio.<br><span>A portata di mano.</span></h1>
   <a class="h-chip" href="/scadenze/" id="h-chip"><b>Prossima scadenza</b><span><span id="nx-d"></span> · <span id="nx-t">Calendario fiscale</span></span><span id="nx-c" hidden></span></a>
   <div class="h-bar">
     <a class="h-mail" href="mailto:studioiempartners@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c-2.2 2-2.2 11 0 13M8 1.5c2.2 2 2.2 11 0 13"/></svg>studioiempartners@gmail.com</a>
@@ -88,6 +88,7 @@ def main():
   <div class="wrap wk-w">
     <p class="eyebrow">Lo studio <span class="acc">Aversa</span></p>
     <h2 id="wk-t">Due professionisti.<br>Un solo interlocutore.</h2>
+    <p class="wk-p">I&amp;M Partners è lo studio dei dottori commercialisti Salvatore Iorio e Nazareno Mollichella, in via Filippo Saporito 58 ad Aversa (CE). Assistiamo imprese, società, professionisti e famiglie di Aversa e della provincia di Caserta nella consulenza fiscale e tributaria, societaria e contabile, nei rapporti con l'estero e nelle procedure di crisi d'impresa e sovraindebitamento. Ogni cliente ha un professionista di riferimento, che segue la pratica dall'analisi iniziale all'adempimento.</p>
     <div class="wk-cards">
       <a class="gl wk-c" href="/professionisti/#iorio"><span class="wk-i">I</span><span class="wk-n">Dott. Salvatore Iorio</span><span class="wk-r">Dottore Commercialista · ODCEC Napoli Nord n. 1849A</span><span class="wk-go">Profilo {ARR}</span></a>
       <a class="gl wk-c" href="/professionisti/#mollichella"><span class="wk-i">M</span><span class="wk-n">Dott. Nazareno Mollichella</span><span class="wk-r">Dottore Commercialista · ODCEC Napoli Nord n. 1860A</span><span class="wk-go">Profilo {ARR}</span></a>
@@ -322,6 +323,28 @@ def applica():
         s2 = re.sub(r'<div class="ov" id="menu" hidden>.*?\n</div>', lambda m: tendina(fn), s, count=1, flags=re.S)
         if s2 != s:
             p.write_text(s2, encoding='utf-8')
+    # 1c. ricerca su Google: titolo e descrizione della home, 3D caricato dopo il contenuto, sitemap aggiornata
+    home = ROOT / 'index.html'
+    h = home.read_text(encoding='utf-8')
+    TIT = 'Commercialista ad Aversa (CE) · I&amp;M Partners Commercialisti'
+    DES = ("Dottori commercialisti ad Aversa (CE): consulenza fiscale e tributaria, societaria, contabilità e bilanci, "
+           "internazionalizzazione, crisi d'impresa e sovraindebitamento. Studio I&amp;M Partners, si riceve su appuntamento.")
+    h = re.sub(r'<title>.*?</title>', f'<title>{TIT}</title>', h, count=1, flags=re.S)
+    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{DES}">', h, count=1)
+    h = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{TIT}">', h, count=1)
+    h = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{DES}">', h, count=1)
+    home.write_text(h, encoding='utf-8')
+    for fn in pages:
+        p = ROOT / fn
+        s = p.read_text(encoding='utf-8')
+        s2 = re.sub(r'<script type="module" src="(/assets/story3d\.js\?v=[0-9a-f]+)"></script>',
+                    r'<script>addEventListener("load",function(){var go=function(){var s=document.createElement("script");s.type="module";s.src="\1";document.head.appendChild(s)};"requestIdleCallback" in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300)})</script>', s)
+        if s2 != s:
+            p.write_text(s2, encoding='utf-8')
+    oggi = __import__('datetime').date.today().isoformat()
+    sm = ROOT / 'sitemap.xml'
+    if sm.exists():
+        sm.write_text(re.sub(r'<lastmod>[^<]*</lastmod>', f'<lastmod>{oggi}</lastmod>', sm.read_text(encoding='utf-8')), encoding='utf-8')
     # 2. versioni aggiornate per gli asset modificati
     for fn in pages:
         p = ROOT / fn

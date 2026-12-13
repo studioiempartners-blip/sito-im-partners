@@ -392,3 +392,6 @@ body.tile-hover,body.tile-hover main,body.tile-hover section{cursor:pointer}
 .menu-open .stage-shade{opacity:0!important}
 @media (min-width:900px){.ov .ov-main ol{max-width:640px}.ov-t{font-size:34px}}
 @media (prefers-reduced-motion:reduce){.ov:not([hidden]) .ov-main li,.ov:not([hidden]) .ov-sub,.ov:not([hidden]) .ov-foot{animation:none}.ov .ov-main li a{transition:none}}
+.h-hero h1 .h-k{display:block;margin:0 0 14px;font-size:clamp(13px,1.1vw,15px);font-weight:400;letter-spacing:.02em;color:var(--gold)}
+.wk-p{margin:0;max-width:620px;font-size:15px;line-height:1.6;color:rgba(236,230,218,.72)}
+@media (max-width:899px){.wk-p{font-size:14px}}
