@@ -989,6 +989,6 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
 (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')
 print(f'{len(pages)} pagine generate')
 
-# strato 3D (menù, home a racconto, pagine in stile): si applica alle pagine appena generate
-import tred
-print(f'strato 3D applicato a {tred.applica()} pagine')
+# modello editoriale (tpl.py): si applica alle pagine appena generate
+import tpl
+print(f"modello editoriale applicato a {tpl.applica()} pagine")
