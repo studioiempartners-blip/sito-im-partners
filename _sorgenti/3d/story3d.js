@@ -268,7 +268,17 @@ function start() {
     for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, q = i % 3 === 0; const t = part(new BoxGeometry(q ? 0.04 : 0.025, q ? 0.1 : 0.06, 0.03), Math.sin(a) * 0.35, Math.cos(a) * 0.35, 0, 0, -a); g.add(t); }
     return g;
   }
-  const SYMS = [() => glyph('%'), () => glyph('§'), bars, globe, scales, clock, () => glyph('÷'), () => glyph('@'), () => glyph('€'), null];
+  function doc3() {           // incarico: documento firmato con la spunta
+    const g = new Group();
+    const plate = new Mesh(new BoxGeometry(0.72, 0.94, 0.05), new MeshPhysicalMaterial({ color: '#1b1c2a', metalness: 0.3, roughness: 0.38, clearcoat: 0.6, envMapIntensity: 0.25 }));
+    g.add(plate);
+    const edge = new Mesh(new BoxGeometry(0.76, 0.98, 0.03), symMat); edge.position.z = -0.02; g.add(edge);
+    [0.28, 0.14, 0].forEach((y, i) => g.add(part(new BoxGeometry(i === 2 ? 0.3 : 0.48, 0.035, 0.03), i === 2 ? -0.09 : 0, y, 0.04)));
+    g.add(part(new BoxGeometry(0.07, 0.2, 0.05), -0.02, -0.25, 0.05, 0, 0.75));
+    g.add(part(new BoxGeometry(0.07, 0.38, 0.05), 0.12, -0.19, 0.05, 0, -0.62));
+    return g;
+  }
+  const SYMS = [() => glyph('%'), () => glyph('§'), bars, globe, scales, clock, () => glyph('÷'), () => glyph('@'), () => glyph('€'), doc3];
   const hitGeo = new SphereGeometry(0.62, 10, 8), hitMat = new MeshBasicMaterial({ visible: false });
   // tessere
   const body = new RoundedBoxGeometry(1, 1, 0.24, 4, 0.16);
@@ -328,7 +338,7 @@ function start() {
   function states() {
     if (PAGE) {
       const P = mobile ? A(0.3, 0.5, 0.42, -0.3, 0.75, 1.0, PT, 1, 0) : A(0.6, -0.06, 0.74, -0.3, 0.6, 1.0, PT, 1, 0);
-      K = [P]; V = P; FX = mobile ? [-1.55, 0] : [-1.25, 0]; FY = mobile ? [0.05, 0] : [0.5, 0];
+      K = [P]; V = P; FX = mobile ? [-1.25, 0] : [-1.75, 0]; FY = mobile ? [0.25, 0] : [0.55, 0];
       return;
     }
     if (!mobile) {
@@ -346,7 +356,7 @@ function start() {
         A(0.52, -0.12, 0.9, -0.4, 0.55, 1.05, -1, 1, 0),
         A(0.3, -0.2, 0.92, 0.25, 0.75, 1.1, -1, 0.3, 0)
       ];
-      FX = [-1.25, 0.02]; FY = [0.5, 1.55];
+      FX = [-1.75, 0.02]; FY = [0.55, 1.45];
     } else {
       V = A(0, 0.05, 0.62, 0, 0.6, 1.1, -1, 0, 0);
       K = [
@@ -362,7 +372,7 @@ function start() {
         A(0.62, 0.8, 0.26, -0.4, 0.45, 1.0, -1, 1, 0),
         A(0, 0.32, 0.5, 0.25, 0.7, 1.0, -1, 0.3, 0)
       ];
-      FX = [-1.55, -1.5]; FY = [0.05, 0.05];
+      FX = [-1.25, -1.25]; FY = [0.25, 0.25];
     }
   }
   states();
@@ -555,19 +565,18 @@ function start() {
       const px = ax + FX[fz] * as, py = ay + FY[fz] * as, pz = 2.0;
       t.g.position.set(lerp(ox, px, f), lerp(oy, py, f), lerp(oz, pz, f));
       const base = (0.44 + 0.04 * t.jit) * Math.max(as, 0.5) * (mobile ? 1.15 : 1);
-      t.g.scale.setScalar(Math.max(0.0001, base * (1 + f * 1.55 + t.hov * 0.25) * (1 - hide)));
+      t.g.scale.setScalar(Math.max(0.0001, base * (1 + f * (mobile ? 0.7 : 0.95) + t.hov * 0.25) * (1 - hide)));
       // la scheda compare solo in primo piano; il simbolo gira su se stesso in orbita
-      const cs = sm(MathUtils.clamp(f * 1.3 - 0.15, 0, 1));
-      t.card.scale.setScalar(Math.max(0.0001, cs));
-      t.card.rotation.set(0.04 * cs, 0.14 * cs, 0);
-      t.sym.scale.setScalar(Math.max(0.0001, (1 - cs) * (1.25 + t.hov * 0.15)));
-      t.sym.rotation.y = paused ? t.ph : (time * (0.45 + t.hov * 1.4) + t.ph);
+      const cs = 0;                                  // niente schede quadrate: resta sempre il simbolo
+      t.card.scale.setScalar(0.0001);
+      t.sym.scale.setScalar(1.25 + t.hov * 0.15);
+      t.sym.rotation.y = paused ? t.ph : (time * (0.45 + t.hov * 1.4) * (1 - f * 0.55) + t.ph);
       t.sym.rotation.x = paused ? 0 : Math.sin(time * 0.5 + t.ph) * 0.18;
       const anyF = Math.max(...T.focus), dim = 1 - anyF * 0.4 * (1 - f);
       if (t.cardMat) t.cardMat.opacity = cs;
-      t.sMat.emissiveIntensity = 1 + t.hov * 3;
+      t.sMat.emissiveIntensity = 1 + t.hov * 3 + f * 1.8;
       t.frameMat.color.copy(GOLD).multiplyScalar((0.45 + f * 1.6) * dim * 0.6);
-      t.haloMat.opacity = (0.06 * (1 - cs) + f * 0.12 + t.hov * 0.32) * Math.max(dim, t.hov);
+      t.haloMat.opacity = (0.06 + f * 0.08 + t.hov * 0.3) * Math.max(dim, t.hov);
     });
 
     // etichetta "Prossima scadenza" agganciata alla tessera del calendario
