@@ -16,6 +16,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import AMP from './amp-data.js';
 import SYM from './sym-data.js';
+import IM from './im-data.js';
 
 const doc = document, root = doc.documentElement;
 const GEO = '"Urbanist", "Helvetica Neue", Arial, sans-serif';
@@ -186,14 +187,32 @@ function start() {
   const bb = ampGeo.boundingBox, ctr = bb.getCenter(new Vector3());
   ampGeo.translate(-ctr.x, -ctr.y, -ctr.z);
   const amp = new Mesh(ampGeo, new MeshPhysicalMaterial({ color: '#c9a86a', metalness: 1, roughness: 0.24, clearcoat: 0.6, clearcoatRoughness: 0.16 }));
-  const fit = 2.7 / (bb.max.y - bb.min.y); amp.scale.setScalar(fit);
-  const ampSpin = new Group(); ampSpin.add(amp);
+  // monogramma I&M come nel logo: I e M nel carattere condensato del marchio, la "&" d'oro in corsivo davanti
+  const fit = 2.35 / (bb.max.y - bb.min.y); amp.scale.setScalar(fit);
+  const letterMat = new MeshPhysicalMaterial({ color: '#a88a55', metalness: 1, roughness: 0.34, clearcoat: 0.5, clearcoatRoughness: 0.2, envMapIntensity: 0.75 });
+  const letter = (ch) => {
+    const shp = IM[ch].map(({ o, h }) => { const sh = new Shape(o.map((q) => ({ x: q[0] * k, y: q[1] * k }))); sh.holes = h.map((hh) => new Path(hh.map((q) => ({ x: q[0] * k, y: q[1] * k })))); return sh; });
+    const g = new ExtrudeGeometry(shp, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.015, bevelSegments: mobile ? 2 : 4, curveSegments: 3 });
+    g.computeBoundingBox(); const b = g.boundingBox, c = b.getCenter(new Vector3()), hh = b.max.y - b.min.y;
+    g.translate(-c.x, -c.y, -c.z); g.scale(2.1 / hh, 2.1 / hh, 1);
+    g.computeBoundingBox();
+    return new Mesh(g, letterMat);
+  };
+  const mI = letter('I'), mM = letter('M');
+  const wI = mI.geometry.boundingBox.max.x * 2, wM = mM.geometry.boundingBox.max.x * 2, wA = (bb.max.x - bb.min.x) * fit;
+  // I | & sovrapposta | M, la "&" un po' più bassa e in primo piano come nel logo
+  const gap = 0.08, ov = wA * 0.28, total = wI + gap + wA - ov * 2 + wM;
+  mI.position.x = -total / 2 + wI / 2;
+  amp.position.set(-total / 2 + wI + gap + wA / 2 - ov, -0.12, 0.22);
+  mM.position.x = total / 2 - wM / 2;
+  const mono = new Group(); mono.add(mI, amp, mM); mono.scale.setScalar(0.78);
+  const ampSpin = new Group(); ampSpin.add(mono);
   const ampRig = new Group(); ampRig.add(ampSpin); scene.add(ampRig);
   // il punto più alto della "&" (come il polpastrello del video): lì c'è il bagliore
   let top = AMP.s[0].o[0];
   AMP.s[0].o.forEach((p) => { if (p[1] > top[1]) top = p; });
   const flare = new Sprite(new SpriteMaterial({ map: flareTexture(), blending: AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false, color: new Color(1.6, 1.4, 1.1) }));
-  flare.position.set((top[0] * k - ctr.x) * fit, (top[1] * k - ctr.y) * fit + 0.02, 0.2);
+  flare.position.set(((top[0] * k - ctr.x) * fit + amp.position.x) * 0.78, ((top[1] * k - ctr.y) * fit + amp.position.y + 0.02) * 0.78, 0.4);
   flare.scale.setScalar(1.4); ampSpin.add(flare);
 
 
