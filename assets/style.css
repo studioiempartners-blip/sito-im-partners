@@ -675,7 +675,15 @@ figure{margin:0}
   .h-hero{padding-top:96px}
   .h-bar{grid-template-columns:1fr auto;gap:12px}
   .h-mail{display:none}
-  .sv-w{justify-content:flex-end;padding-bottom:84px}
+  .sv-w{justify-content:flex-end;gap:14px;padding-bottom:84px;padding-top:0}
+  .sv-ps{min-height:0;height:min(330px,46svh)}
+  .sv-p{position:absolute;bottom:0;top:auto;gap:12px}
+  .sv-p h2{font-size:clamp(23px,7vw,28px)}
+  .sv .eyebrow{display:none}
+  .sv-d{font-size:14px;line-height:1.45}
+  .sv-c{gap:5px;font-size:13px}
+  .sv-m{display:none}
+  .sv-p .pill{margin-top:2px}
   .sv-next{display:none}
   .sv-ps{min-height:400px;max-width:none}
   .sv-p h2{font-size:34px}
