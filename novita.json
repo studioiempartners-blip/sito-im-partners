@@ -1,5 +1,13 @@
 [
   {
+    "data": "2026-12-23",
+    "tema": "Prassi",
+    "titolo": "Iperammortamento: circolare MIMIT del 23 dicembre 2026 con i chiarimenti tecnici",
+    "sintesi": "Con la circolare del 23 dicembre 2026 il Ministero delle Imprese e del Made in Italy, sentiti l'Agenzia delle Entrate e il GSE, fornisce chiarimenti tecnici e procedurali sull'iperammortamento del Nuovo Piano Transizione 5.0. Il documento riguarda i beni materiali e immateriali agevolabili, i beni per la produzione e lo stoccaggio di energia da fonti rinnovabili, la documentazione richiesta e la procedura di comunicazione sulla piattaforma del GSE.",
+    "fonte": "MIMIT",
+    "url": "https://www.mimit.gov.it/it/normativa/circolari-note-direttive-e-atti-di-indirizzo/circolare-23-dicembre-2026-nuovo-piano-transizione-5-0-iperammortamento-chiarimenti-tecnici-e-procedurali"
+  },
+  {
     "data": "2026-12-22",
     "tema": "Prassi",
     "titolo": "Trust, provvedimento n. 441999/2026: attuata l'opzione per la tassazione anticipata",
@@ -17,11 +25,27 @@
   },
   {
     "data": "2026-12-21",
+    "tema": "Lavoro e previdenza",
+    "titolo": "INPS, circolare n. 128/2026: riscossione dei contributi per l'Ente bilaterale ESBI",
+    "sintesi": "Con la circolare n. 128 del 21 dicembre 2026 l'INPS illustra la convenzione con l'Ente bilaterale ESBI per la riscossione dei relativi contributi insieme a quelli previdenziali obbligatori. Il versamento avviene con modello F24 utilizzando il codice \"BISE\" nella sezione INPS, e la circolare fornisce le istruzioni per la compilazione dei flussi UniEmens.",
+    "fonte": "INPS",
+    "url": "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.circolare-numero-128-del-21-12-2026_16447.html"
+  },
+  {
+    "data": "2026-12-21",
     "tema": "Prassi",
     "titolo": "Interpello n. 253/2026: rimborso IVA al viaggiatore extra-UE con visto doganale tardivo",
     "sintesi": "Con la risposta a interpello n. 253 del 21 dicembre 2026 l'Agenzia delle Entrate esamina, ai sensi dell'art. 38-quater del DPR n. 633/1972, il rimborso dell'IVA su beni acquistati in Italia da un viaggiatore statunitense e usciti dall'UE attraverso un altro Stato membro, dove il visto doganale è stato apposto in ritardo. Secondo l'Agenzia, il ritardo non preclude la restituzione dell'imposta se la validazione doganale è stata perfezionata secondo la procedura dello Stato di uscita, e il venditore può recuperare l'IVA restituita annotando la variazione nel registro degli acquisti.",
     "fonte": "Il Sole 24 Ore",
     "url": "https://ntplusfisco.ilsole24ore.com/art/viaggiatori-extra-ue-venditore-recupera-l-iva-anche-il-visto-doganale-tardivo-AJeeQWtC"
+  },
+  {
+    "data": "2026-12-21",
+    "tema": "Prassi",
+    "titolo": "Interpello n. 255/2026: credito gasolio autotrasporto e debiti iscritti a ruolo",
+    "sintesi": "Con la risposta a interpello n. 255 del 21 dicembre 2026 l'Agenzia delle Entrate esamina la compensazione del credito d'imposta sul gasolio per autotrazione impiegato dagli autotrasportatori da parte di un'impresa con debiti iscritti a ruolo superiori a 1.500 euro. Secondo l'Agenzia, trattandosi di un credito di natura agevolativa, non opera il divieto di compensazione previsto dall'art. 31, comma 1, del D.L. n. 78/2010.",
+    "fonte": "Il Sole 24 Ore",
+    "url": "https://ntplusfisco.ilsole24ore.com/art/tax-credit-compensabili-anche-debiti-iscritti-ruolo-oltre-1500-euro-AJRXTVtC"
   },
   {
     "data": "2026-12-18",
@@ -65,34 +89,10 @@
   },
   {
     "data": "2026-12-16",
-    "tema": "Norme",
-    "titolo": "IVA nell'era digitale: il D.Lgs. n. 227/2026 recepisce la direttiva ViDA",
-    "sintesi": "Il decreto legislativo 18 novembre 2026, n. 227, pubblicato nella Gazzetta Ufficiale n. 285 del 7 dicembre 2026, attua l'art. 2 della direttiva (UE) 2025/516 modificando la disciplina IVA delle vendite a distanza e dei regimi OSS e IOSS. Il decreto entra in vigore il 22 dicembre 2026, si applica alle operazioni effettuate dal 1° gennaio 2027 e sancisce, tra l'altro, l'incompatibilità tra il regime IOSS e il regime transfrontaliero di franchigia IVA.",
-    "fonte": "Fisco Oggi",
-    "url": "https://www.fiscooggi.it/portale/-/iva-nuove-regole-per-l-era-digitale.-le-novit%C3%A0-in-vigore-dal-2027"
-  },
-  {
-    "data": "2026-12-16",
-    "tema": "Prassi",
-    "titolo": "Interpello n. 248/2026: fondazioni ex IPAB e compensi agli amministratori",
-    "sintesi": "Con la risposta a interpello n. 248 del 16 dicembre 2026 l'Agenzia delle Entrate esamina la non commercialità ai fini IRES delle attività svolte dalle fondazioni ex IPAB ai sensi dell'art. 79 del Codice del Terzo settore, qualificando la disciplina speciale prevista per tali enti come ipotesi autonoma rispetto ai criteri generali. Secondo l'Agenzia, la delibera di compensi agli amministratori preclude l'applicazione della disciplina speciale per il periodo d'imposta interessato, restando comunque applicabili i criteri generali.",
-    "fonte": "Eutekne.info",
-    "url": "https://www.eutekne.info/Sezioni/Articolo.aspx?ID=1136637"
-  },
-  {
-    "data": "2026-12-16",
     "tema": "Scadenze",
     "titolo": "Transizione 5.0, contributo alle imprese escluse: domande entro il 15 aprile 2027",
     "sintesi": "Dal 16 dicembre 2026 al 15 aprile 2027 le imprese escluse dal credito d'imposta Transizione 5.0 per esaurimento delle risorse, inserite nell'elenco dei beneficiari pubblicato dal MIMIT, possono presentare la domanda di erogazione del contributo esclusivamente tramite la piattaforma del GSE. Il mancato rispetto del termine comporta la decadenza dal beneficio.",
     "fonte": "Eutekne.info",
     "url": "https://www.eutekne.info/Sezioni/Articolo.aspx?ID=1136540"
-  },
-  {
-    "data": "2026-12-14",
-    "tema": "Scadenze",
-    "titolo": "Acconto IVA di dicembre 2026: riversamento degli intermediari entro il 31 dicembre",
-    "sintesi": "Con il provvedimento n. 427045 del 14 dicembre 2026 l'Agenzia delle Entrate stabilisce che le somme versate come acconto IVA il 23, 24 e 28 dicembre 2026 siano riversate all'Erario dagli intermediari convenzionati entro le ore 14:50 del 31 dicembre 2026, anche in deroga alle disposizioni convenzionali. Restano escluse le somme affluite il 31 dicembre sulla contabilità speciale relative ai versamenti con modello F24 enti pubblici.",
-    "fonte": "Fisco Oggi",
-    "url": "https://www.fiscooggi.it/portale/-/acconto-iva-dicembre-2026-stabiliti-i-tempi-per-il-riversamento"
   }
 ]
