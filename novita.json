@@ -9,6 +9,14 @@
   },
   {
     "data": "2026-12-23",
+    "tema": "Prassi",
+    "titolo": "Circolare n. 10/E/2026: rateizzazione dell'avviamento negativo per i soggetti IAS",
+    "sintesi": "Con la circolare n. 10/E del 23 dicembre 2026 l'Agenzia delle Entrate fornisce chiarimenti sull'art. 3 del D.L. n. 38/2026, convertito dalla legge n. 88/2026, in materia di trattamento fiscale dell'avviamento negativo rilevato dai soggetti IAS adopter nelle cessioni d'azienda con continuazione dell'attività e mantenimento dei livelli occupazionali. La norma consente di ripartire il componente positivo ai fini IRES e IRAP in cinque quote costanti, nell'esercizio dell'operazione e nei quattro successivi.",
+    "fonte": "Agenzia delle Entrate",
+    "url": "https://www.agenziaentrate.gov.it/portale/normativa-e-prassi/circolari"
+  },
+  {
+    "data": "2026-12-23",
     "tema": "Lavoro e previdenza",
     "titolo": "INPS, circolare n. 130/2026: computo e indennizzo del congedo parentale",
     "sintesi": "Con la circolare n. 130 del 23 dicembre 2026 l'INPS fornisce istruzioni amministrative e operative sul computo e sull'indennizzo dei periodi di congedo parentale disciplinato dagli artt. 32 e seguenti del D.Lgs. n. 151/2001. Il documento definisce i criteri di computo in caso di fruizione continuativa o frazionata e di interruzione del periodo di congedo, con una serie di esempi.",
@@ -22,6 +30,14 @@
     "sintesi": "Con la circolare n. 133 del 23 dicembre 2026 l'INPS fornisce le indicazioni operative per il conguaglio contributivo di fine anno 2026 per i datori di lavoro privati e per quelli con personale iscritto alla Gestione pubblica. Per i datori di lavoro privati le operazioni di conguaglio possono essere effettuate con la denuncia di competenza di dicembre 2026, con versamento entro il 18 gennaio 2027, oppure con quella di gennaio 2027, con versamento entro il 16 febbraio 2027.",
     "fonte": "Eutekne.info",
     "url": "https://www.eutekne.info/Sezioni/Articolo.aspx?ID=1138527"
+  },
+  {
+    "data": "2026-12-23",
+    "tema": "Prassi",
+    "titolo": "Interpello n. 258/2026: CU per i sanitari forfetari pagati da compagnie assicurative",
+    "sintesi": "Con la risposta a interpello n. 258 del 23 dicembre 2026 l'Agenzia delle Entrate esamina il caso di una società assicurativa che paga direttamente le prestazioni rese da professionisti sanitari in regime forfetario. Secondo l'Agenzia, l'esonero dalla Certificazione Unica opera solo se il professionista è tenuto a inviare i dati delle prestazioni al Sistema Tessera Sanitaria.",
+    "fonte": "Fisco Oggi",
+    "url": "https://www.fiscooggi.it/portale/-/prestazioni-sanitarie-niente-cu-per-i-compensi-inviati-al-sistema-ts"
   },
   {
     "data": "2026-12-23",
@@ -78,21 +94,5 @@
     "sintesi": "Con la risposta a interpello n. 249 del 18 dicembre 2026 l'Agenzia delle Entrate esamina la locazione di un immobile strumentale da parte di più locatori con diversa posizione ai fini IVA. L'imposta di registro si calcola separatamente sulle rispettive quote di canone, con l'aliquota dell'1% per la quota riferibile ai locatori soggetti IVA e del 2% per quella riferibile agli altri.",
     "fonte": "Il Sole 24 Ore",
     "url": "https://ntplusfisco.ilsole24ore.com/art/immobili-strumentali-natura-comproprietari-cambia-l-imposta-registro-AJEa4QqC"
-  },
-  {
-    "data": "2026-12-18",
-    "tema": "Prassi",
-    "titolo": "Interpello n. 251/2026: operazioni OSS incluse per errore nella dichiarazione IVA",
-    "sintesi": "Con la risposta a interpello n. 251 del 18 dicembre 2026 l'Agenzia delle Entrate esamina il caso di vendite verso consumatori di altri Stati UE incluse per errore nella dichiarazione IVA nazionale anziché nel regime speciale OSS. Secondo l'Agenzia, l'errore può essere corretto con una dichiarazione integrativa a favore ai sensi dell'art. 8, comma 6-bis, del DPR n. 322/1998.",
-    "fonte": "Agenzia delle Entrate",
-    "url": "https://www.agenziaentrate.gov.it/portale/agenzia/agenzia-comunica/novita/aggiornamenti-del-sito"
-  },
-  {
-    "data": "2026-12-18",
-    "tema": "Prassi",
-    "titolo": "Interpello n. 252/2026: consolidato fiscale ed eccedenze IRES pregresse",
-    "sintesi": "Con la risposta a interpello n. 252 del 18 dicembre 2026 l'Agenzia delle Entrate esamina gli adempimenti connessi all'utilizzo in compensazione, ai sensi dell'art. 17 del D.Lgs. n. 241/1997, delle eccedenze IRES pregresse nell'ambito del consolidato fiscale. Il caso riguarda le eccedenze IRES maturate prima dell'esercizio dell'opzione per il consolidato.",
-    "fonte": "IPSOA",
-    "url": "https://www.ipsoa.it/fisco"
   }
 ]
