@@ -10,10 +10,26 @@
   {
     "data": "2026-12-23",
     "tema": "Prassi",
+    "titolo": "ADM, determinazione n. 765328/2026: pagamenti in contanti presso gli uffici doganali",
+    "sintesi": "Con la determinazione direttoriale n. 765328 del 23 dicembre 2026 l'Agenzia delle dogane e dei monopoli disciplina l'utilizzo del contante e degli assegni circolari non trasferibili per il pagamento dei diritti doganali, delle sanzioni e del deposito cauzionale presso gli uffici doganali, in attuazione dell'art. 44 delle Disposizioni nazionali complementari al Codice doganale. Per le operazioni non commerciali dei privati è previsto un limite ordinario di 500 euro, mentre per le operazioni commerciali sono richieste condizioni più stringenti.",
+    "fonte": "Fisco Oggi",
+    "url": "https://www.fiscooggi.it/portale/-/diritti-doganali-nuove-regole-per-i-pagamenti-in-contanti"
+  },
+  {
+    "data": "2026-12-23",
+    "tema": "Prassi",
     "titolo": "Circolare n. 10/E/2026: rateizzazione dell'avviamento negativo per i soggetti IAS",
     "sintesi": "Con la circolare n. 10/E del 23 dicembre 2026 l'Agenzia delle Entrate fornisce chiarimenti sull'art. 3 del D.L. n. 38/2026, convertito dalla legge n. 88/2026, in materia di trattamento fiscale dell'avviamento negativo rilevato dai soggetti IAS adopter nelle cessioni d'azienda con continuazione dell'attività e mantenimento dei livelli occupazionali. La norma consente di ripartire il componente positivo ai fini IRES e IRAP in cinque quote costanti, nell'esercizio dell'operazione e nei quattro successivi.",
     "fonte": "Agenzia delle Entrate",
     "url": "https://www.agenziaentrate.gov.it/portale/normativa-e-prassi/circolari"
+  },
+  {
+    "data": "2026-12-23",
+    "tema": "Norme",
+    "titolo": "Frontalieri Italia-Svizzera: aggiornati gli elenchi dei Comuni di frontiera dal 2027",
+    "sintesi": "Il Dipartimento delle Finanze ha pubblicato una nuova versione degli allegati alla procedura amichevole Italia-Svizzera del 22 dicembre 2023, che individuano i Comuni situati, interamente o parzialmente, entro 20 chilometri dal confine. I nuovi elenchi si applicano dal 1° gennaio 2027 e il documento riporta anche quelli in vigore dal 1° gennaio 2024 al 31 dicembre 2026.",
+    "fonte": "Eutekne.info",
+    "url": "https://www.eutekne.info/Sezioni/Art_1138508_aggiornati_gli_elenchi_dei_comuni_di_frontiera.aspx"
   },
   {
     "data": "2026-12-23",
@@ -58,14 +74,6 @@
   {
     "data": "2026-12-21",
     "tema": "Lavoro e previdenza",
-    "titolo": "INPS, circolare n. 127/2026: aumenta il tasso su dilazione e differimento contributivo",
-    "sintesi": "Con la circolare n. 127 del 21 dicembre 2026 l'INPS comunica la variazione del tasso di interesse per la dilazione e il differimento dei contributi, a seguito della decisione di politica monetaria della BCE del 17 dicembre 2026. La BCE ha innalzato di 25 punti base, al 2,90% con decorrenza dal 23 dicembre 2026, il tasso sulle operazioni di rifinanziamento principali.",
-    "fonte": "Eutekne.info",
-    "url": "https://www.eutekne.info/Sezioni/Articolo.aspx?ID=1138232"
-  },
-  {
-    "data": "2026-12-21",
-    "tema": "Lavoro e previdenza",
     "titolo": "INPS, circolare n. 128/2026: riscossione dei contributi per l'Ente bilaterale ESBI",
     "sintesi": "Con la circolare n. 128 del 21 dicembre 2026 l'INPS illustra la convenzione con l'Ente bilaterale ESBI per la riscossione dei relativi contributi insieme a quelli previdenziali obbligatori. Il versamento avviene con modello F24 utilizzando il codice \"BISE\" nella sezione INPS, e la circolare fornisce le istruzioni per la compilazione dei flussi UniEmens.",
     "fonte": "INPS",
@@ -86,13 +94,5 @@
     "sintesi": "Con la risposta a interpello n. 255 del 21 dicembre 2026 l'Agenzia delle Entrate esamina la compensazione del credito d'imposta sul gasolio per autotrazione impiegato dagli autotrasportatori da parte di un'impresa con debiti iscritti a ruolo superiori a 1.500 euro. Secondo l'Agenzia, trattandosi di un credito di natura agevolativa, non opera il divieto di compensazione previsto dall'art. 31, comma 1, del D.L. n. 78/2010.",
     "fonte": "Il Sole 24 Ore",
     "url": "https://ntplusfisco.ilsole24ore.com/art/tax-credit-compensabili-anche-debiti-iscritti-ruolo-oltre-1500-euro-AJRXTVtC"
-  },
-  {
-    "data": "2026-12-18",
-    "tema": "Prassi",
-    "titolo": "Interpello n. 249/2026: registro sulla locazione con locatori con e senza partita IVA",
-    "sintesi": "Con la risposta a interpello n. 249 del 18 dicembre 2026 l'Agenzia delle Entrate esamina la locazione di un immobile strumentale da parte di più locatori con diversa posizione ai fini IVA. L'imposta di registro si calcola separatamente sulle rispettive quote di canone, con l'aliquota dell'1% per la quota riferibile ai locatori soggetti IVA e del 2% per quella riferibile agli altri.",
-    "fonte": "Il Sole 24 Ore",
-    "url": "https://ntplusfisco.ilsole24ore.com/art/immobili-strumentali-natura-comproprietari-cambia-l-imposta-registro-AJEa4QqC"
   }
 ]
